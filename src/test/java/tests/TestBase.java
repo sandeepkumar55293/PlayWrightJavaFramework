@@ -51,7 +51,8 @@ public class TestBase {
         }
         else
         {
-            browser=playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false));
+            //browser=playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false)); //for local execution, we want to see the browser, so headless false
+            browser=playwright.chromium().launch(); //for CI-CD, it will only run in headless mode, so no need to set headless false
 
         }
 
