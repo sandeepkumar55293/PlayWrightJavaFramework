@@ -1,0 +1,65 @@
+package tests;
+
+import Pages.*;
+import com.microsoft.playwright.*;
+import com.microsoft.playwright.assertions.LocatorAssertions;
+import com.microsoft.playwright.options.AriaRole;
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
+
+public class frameWorkBuildTest extends TestBase {
+
+    @Test(groups = {"framework"}, description = "Book the event and verify if its successfully booked")
+    public void DemoTest() throws InterruptedException {
+
+        String eventTitle="Sandy Events";
+        LoginPage loginPage=new LoginPage(page,baseUrl);
+        DashboardPage dashboardPage = loginPage.loginToApplication();
+
+        dashboardPage.waitForEventstoLoad();
+
+        AdminEventsPage adminEventsPage=new AdminEventsPage(page);
+        adminEventsPage.goToEventsPage();//navigate to event page
+
+        //create the event
+        adminEventsPage.createEvent(eventTitle,"this is a dummy event to verify",
+                "Concert","Banglore","sarjapura road",
+                "2026-12-30T22:28","100","50");
+
+
+        //step 2- check newly created event is present in event page
+        EventsPage eventsPage=new EventsPage(page);
+        eventsPage.goToEventsPage();
+        eventsPage.waitForEventsToLoad();
+        //visibility of the card which we added
+
+        Locator tarGetCard=eventsPage.findEventCard(eventTitle);
+        int seatsNumberBeforeBooking =eventsPage.getSeatsCount(tarGetCard);
+
+        BookingFormPage bookingFormPage =eventsPage.proceedToBookingEvent(tarGetCard); //catching bookingformpage object
+
+
+        //confirm booking page
+        bookingFormPage.bookingTicket("sandeep","sandeepkumar44@gmail.com","8999833341");
+
+        // booking confirmed page
+        String bookingRef=bookingFormPage.getBookingReference();
+
+        //My booking page
+        MyBookingsPage myBookingsPage=new MyBookingsPage(page);
+        myBookingsPage.goToMyBookingsPage();
+
+        //validate my bookings page to check if booking made is present
+        myBookingsPage.validateBookingPresent(bookingRef);
+
+
+        //check if seat count reduced in events page
+        eventsPage.goToEventsPage();
+        eventsPage.waitForEventsToLoad();
+        page.waitForTimeout(2000);
+        eventsPage.validateBeforeAndAfterBooking(seatsNumberBeforeBooking);
+    }
+
+}

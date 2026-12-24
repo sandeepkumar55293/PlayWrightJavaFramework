@@ -1,0 +1,13 @@
+[
+  {
+    "eventName":"Sandy Events",
+    "eventDescription": "this is a dummy event to verify",
+    "Venue":"Concert",
+    "city":"Banglore",
+    "address":"sarjapura road",
+    "date":"2026-12-30T22:28",
+    "Cost":"100",
+    "ticket":"50"
+  }
+
+]

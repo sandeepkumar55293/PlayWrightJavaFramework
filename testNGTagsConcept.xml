@@ -1,0 +1,20 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="TestSuite" parallel="classes" thread-count="3">
+
+    <test name="regression">
+        <groups>
+            <run>
+
+                <include name="smoke"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="tests.DataDrivenFrameWorkTest"></class>
+            <class name="tests.mockTesting"></class>
+            <class name="tests.iFrames"></class>
+            <class name="tests.moreUiValidation"></class>
+        </classes>
+
+    </test>
+
+</suite>
