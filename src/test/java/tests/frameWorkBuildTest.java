@@ -11,7 +11,7 @@ import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertTha
 
 public class frameWorkBuildTest extends TestBase {
 
-    @Test(groups = {"framework"}, description = "Book the event and verify if its successfully booked")
+    @Test( description = "Book the event and verify if its successfully booked")
     public void DemoTest() throws InterruptedException {
 
         String eventTitle="Sandy Events";
@@ -61,5 +61,40 @@ public class frameWorkBuildTest extends TestBase {
         page.waitForTimeout(2000);
         eventsPage.validateBeforeAndAfterBooking(seatsNumberBeforeBooking);
     }
+
+    @Test(description = "verify booking and cancel the booking")
+    public void demoTest2()
+    {
+        String eventTitle="Sandy Events";
+        LoginPage loginPage=new LoginPage(page,baseUrl);
+        DashboardPage dashboardPage = loginPage.loginToApplication();
+        dashboardPage.waitForEventstoLoad();
+
+        //click on event and book the ticket
+        EventsPage eventsPage=new EventsPage(page);
+        eventsPage.goToEventsPage();
+        eventsPage.waitForEventsToLoad();
+
+        //click on the event card and book the ticket
+        Locator eventCards=eventsPage.waitForEventsToLoad();
+        Locator DesiredCard= eventsPage.findEventCard(eventTitle);
+        BookingFormPage bookingFormPage = eventsPage.proceedToBookingEvent(DesiredCard);
+        //click on add ticket button and book the ticket
+        bookingFormPage.addTicketBtn();
+        bookingFormPage.bookingTicket("sandy","sand@gmail.com","1234567890");
+        String ReferenceNum=bookingFormPage.getBookingReference();
+
+        MyBookingsPage myBookingsPage=new MyBookingsPage(page);
+        myBookingsPage.goToMyBookingsPage();
+
+        //go to my bookings page and cancel the booking
+        myBookingsPage.clickOnCancelBookingBtn(ReferenceNum);
+        System.out.println(ReferenceNum);
+        page.waitForTimeout(2000);
+        page.getByRole(AriaRole.BUTTON,
+                new Page.GetByRoleOptions().setName("Yes, cancel it")).click();
+        assertThat(page.getByText("Booking cancelled successfully")).isVisible();
+
+        }
 
 }

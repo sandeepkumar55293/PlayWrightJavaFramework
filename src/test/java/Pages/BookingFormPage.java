@@ -32,4 +32,9 @@ public class BookingFormPage {
         return page.locator(".booking-ref").innerText();
 
     }
+
+    public void addTicketBtn() {
+        page.getByRole(AriaRole.BUTTON,
+                new Page.GetByRoleOptions().setName("+")).click();
+    }
 }

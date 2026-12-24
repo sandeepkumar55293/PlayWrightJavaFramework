@@ -27,4 +27,12 @@ Page page;
         assertThat(targetBookingCard).isVisible();
     }
 
+
+    public void clickOnCancelBookingBtn(String bookingRef)
+    {
+        Locator BookingCards=page.locator("#booking-card");
+        Locator TarGetCard=BookingCards.filter(new Locator.FilterOptions().setHasText(bookingRef));
+        TarGetCard.getByRole(AriaRole.BUTTON,new Locator.GetByRoleOptions().setName("Cancel Booking")).click();
+    }
+
 }
