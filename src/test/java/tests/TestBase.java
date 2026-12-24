@@ -5,6 +5,7 @@ import com.microsoft.playwright.BrowserType;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
 import com.microsoft.playwright.assertions.PlaywrightAssertions;
+import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 
 import java.io.FileInputStream;
@@ -59,5 +60,14 @@ public class TestBase {
         page= browser.newPage();
         PlaywrightAssertions.setDefaultAssertionTimeout(7000);// i want assertions to wait for 7 seconds before failing, so changing to 7
         page.setDefaultTimeout(8000); //by default it will be 10 sec, but i want 8 sec for my application, so made to 8 sec
+    }
+
+    @AfterMethod
+    public void tearDown()
+    {
+        page.locator("#logout-btn").click();
+        page.close();
+        browser.close();
+        playwright.close();
     }
 }
