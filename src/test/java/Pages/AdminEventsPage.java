@@ -2,6 +2,7 @@ package Pages;
 
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.options.AriaRole;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
@@ -13,6 +14,7 @@ public class AdminEventsPage {
     private static final String addressLoc= ".flex #venue";
     private static final String addEventBtn=   "#add-event-btn";
     private static final String successMessage= "Event created!";
+    private static final String eventsList= "event-table-row";
 
    public AdminEventsPage (Page page)
     {
@@ -38,6 +40,15 @@ public void createEvent(String event,String Description,String categoryy,String 
     page.getByLabel("Total Seats").fill(seats);
     page.locator(addEventBtn).click(new Locator.ClickOptions().setTimeout(9000)); // clicking add event button so event is created
     assertThat( page.getByText(successMessage)).isVisible();
+}
+
+public void deleteEvent(String eventTitle)
+{
+    Locator eventTable=page.getByTestId(eventsList).filter(new Locator.FilterOptions().setHasText(eventTitle));
+    eventTable.getByRole(AriaRole.BUTTON,new Locator.GetByRoleOptions().setName("Delete")).click(); //delete btn click
+    page.waitForTimeout(2000);
+    page.getByRole(AriaRole.BUTTON,new Page.GetByRoleOptions().setName("Delete event")).click(); //popup confirmation for delete event
+    assertThat(page.getByText("Event deleted")).isVisible();
 }
 
 }

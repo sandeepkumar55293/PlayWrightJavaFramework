@@ -38,7 +38,6 @@ public class TestBase {
 
         baseUrl= prop.getProperty(env+".Baseurl"); //getting url from properties file
 
-
         playwright=Playwright.create();
 
 

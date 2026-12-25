@@ -66,5 +66,9 @@ Page page;
         page.waitForTimeout(1000);
     }
 
+    public void searchEvent(String eventTitle)
+    {
+        page.getByPlaceholder("Search events, venues…").fill(eventTitle);
+    }
 
 }
