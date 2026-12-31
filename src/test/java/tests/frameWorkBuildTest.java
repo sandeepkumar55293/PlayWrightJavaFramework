@@ -1,6 +1,7 @@
 package tests;
 
 import Pages.*;
+import Utils.DataProviderforTest;
 import com.microsoft.playwright.*;
 import com.microsoft.playwright.assertions.LocatorAssertions;
 import com.microsoft.playwright.options.AriaRole;
@@ -26,7 +27,7 @@ public class frameWorkBuildTest extends TestBase {
         //create the event
         adminEventsPage.createEvent(eventTitle,"this is a dummy event to verify",
                 "Concert","Banglore","sarjapura road",
-                "2026-12-30T22:28","100","50");
+                DataProviderforTest.eventDateFiveDaysFromNow(),"100","50");
 
 
         //step 2- check newly created event is present in event page
@@ -75,7 +76,7 @@ public class frameWorkBuildTest extends TestBase {
         //create the event
         adminEventsPage.createEvent(eventTitle,"this is a dummy event to verify",
                 "Concert","Banglore","sarjapura road",
-                "2026-12-30T22:28","100","50");
+                DataProviderforTest.eventDateFiveDaysFromNow(),"100","50");
 
         //click on event and book the ticket
         EventsPage eventsPage=new EventsPage(page);
@@ -119,7 +120,7 @@ public class frameWorkBuildTest extends TestBase {
             //create the event
             adminEventsPage.createEvent(eventTitle,"this is a dummy event to verify",
                     "Concert","Banglore","sarjapura road",
-                    "2026-12-30T22:28","100","50");
+                    DataProviderforTest.eventDateFiveDaysFromNow(),"100","50");
 
             EventsPage eventsPage=new EventsPage(page);
             eventsPage.goToEventsPage();

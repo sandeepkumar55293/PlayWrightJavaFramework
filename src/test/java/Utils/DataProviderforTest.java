@@ -7,6 +7,8 @@ import java.io.IOException;
 import java.lang.reflect.Type;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 import java.util.List;
 
@@ -28,5 +30,11 @@ public class DataProviderforTest {
             table[i][0] = list.get(i);
         }
         return table;
+    }
+
+    public static String eventDateFiveDaysFromNow() {
+        return LocalDateTime.now()
+                .plusDays(5)
+                .format(DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm"));
     }
 }
